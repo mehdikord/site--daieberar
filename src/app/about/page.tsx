@@ -3,6 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { Timeline } from "@/components/about/timeline";
 import { Stats } from "@/components/about/stats";
+import { DaeiVideo } from "@/components/about/daei-video";
+import { NatureFrame } from "@/components/about/nature-frame";
 
 export const metadata: Metadata = {
   title: "درباره‌ی دایی برار",
@@ -29,22 +31,7 @@ export default function AboutPage() {
             </figure>
           </div>
 
-          <div className="relative mx-auto w-full max-w-md">
-            <div className="clip-arch relative aspect-[3/4] overflow-hidden bg-jangal-800">
-              <Image
-                src="/images/owner.jpg"
-                alt="رحیم برارنژاد، صاحب مجموعه‌ی دایی برار، با لبخند"
-                fill
-                priority
-                sizes="(min-width: 768px) 30vw, 90vw"
-                quality={80}
-                className="object-cover object-top"
-              />
-            </div>
-            <svg aria-hidden viewBox="0 0 100 133" preserveAspectRatio="none" className="pointer-events-none absolute -inset-3 size-[calc(100%+1.5rem)]">
-              <path d="M0.5,133 V48 C0.5,23 27,9 50,0.6 C73,9 99.5,23 99.5,48 V133" fill="none" stroke="#f2a81d" strokeOpacity="0.5" strokeWidth="0.4" vectorEffect="non-scaling-stroke" />
-            </svg>
-          </div>
+          <DaeiVideo />
         </div>
 
         <div className="mx-auto mt-20 max-w-7xl md:mt-28">
@@ -56,24 +43,10 @@ export default function AboutPage() {
       <section aria-labelledby="history-title" className="px-5 py-20 md:px-8 md:py-32">
         <div className="mx-auto grid max-w-7xl gap-14 md:grid-cols-[0.8fr_1.2fr] md:gap-20">
           <div className="md:sticky md:top-28 md:self-start">
-            <h2 id="history-title" className="type-display text-[clamp(2.4rem,5vw,3.9rem)] leading-[1.1] text-jangal-900">
-              سی‌وهفت سال، یه منقل
+            <h2 id="history-title" className="type-display text-[clamp(2.4rem,5vw,3.9rem)] leading-[1.15] text-jangal-900">
+              یه عمر تجربه‌ای که از <span className="whitespace-nowrap text-saffron-600">دل طبیعت</span> میاد
             </h2>
-            <p className="mt-4 leading-8 text-muted-foreground">
-              از یه منقل کنار جاده تا دو شعبه توی شهر. چیزهای زیادی عوض شد، ولی دستور غذا و ساعت شش صبحِ دایی نه.
-            </p>
-            <figure className="mt-8">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem]">
-                <Image
-                  src="/images/archive-portrait.jpg"
-                  alt="عکس سیاه‌وسفید قدیمی از مردی با سبیل"
-                  fill
-                  sizes="(min-width: 768px) 30vw, 100vw"
-                  className="object-cover grayscale"
-                />
-              </div>
-              <figcaption className="mt-3 text-sm text-muted-foreground">آلبوم خانوادگی، سال‌های اول مغازه</figcaption>
-            </figure>
+            <NatureFrame />
           </div>
           <Timeline />
         </div>

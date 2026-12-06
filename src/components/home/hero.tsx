@@ -114,7 +114,7 @@ export function Hero() {
 
           if (reduce) {
             gsap.set(frame, { clipPath: geo().full });
-            gsap.set(q("[data-title], [data-meta], [data-outline]"), {
+            gsap.set(q("[data-title], [data-meta], [data-outline], [data-portrait]"), {
               autoAlpha: 0,
             });
             gsap.set(q("[data-shade]"), { opacity: 1 });
@@ -189,6 +189,18 @@ export function Hero() {
               { scale: 1, duration: 1.4 },
               0,
             )
+            // As the arch widens, Daei's portrait dissolves into the koobideh on the coals.
+            .fromTo(
+              q("[data-portrait]"),
+              { autoAlpha: 1, filter: "blur(0px)" },
+              {
+                autoAlpha: 0,
+                filter: "blur(6px)",
+                duration: 0.5,
+                ease: "power1.inOut",
+              },
+              0.08,
+            )
             .to(
               q("[data-outline]"),
               {
@@ -256,15 +268,33 @@ export function Hero() {
         >
           <div data-reveal className="absolute inset-0">
             <div data-zoom className="absolute inset-0">
+              {/* Revealed once the arch opens: koobideh over the coals. */}
               <div data-img className="absolute inset-0">
                 <Image
-                  src="/images/skewers-chicken-grill.jpg"
-                  alt="سیخ‌های جوجه کباب زعفرانی روی منقل زغالی"
+                  src="/images/koobideh-grill.jpg"
+                  alt="سیخ‌های کباب کوبیده روی منقل زغالی، با دود و آتش"
                   fill
-                  priority
+                  loading="eager"
                   sizes="100vw"
                   quality={80}
-                  className="object-cover object-[50%_45%]"
+                  className="object-cover object-[50%_52%]"
+                />
+              </div>
+              {/* First frame inside the arch: Daei himself, welcoming guests. Sized to the
+                  arch (not the viewport) so his face and the dish both fit, with feathered
+                  sides so the box edge never shows while the arch widens and he fades out. */}
+              <div
+                data-portrait
+                className="absolute top-[20%] bottom-0 left-1/2 w-[98%] -translate-x-1/2 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] md:top-[15%] md:w-[min(40%,766px)]"
+              >
+                <Image
+                  src="/main/daie1.webp"
+                  alt="دایی برار با لبخند، ظرفی از غذا و سبزی خوردن را جلوی رستوران تعارف می‌کند"
+                  fill
+                  preload
+                  sizes="(min-width: 768px) 40vw, 100vw"
+                  quality={80}
+                  className="object-cover object-[50%_30%]"
                 />
               </div>
             </div>
@@ -306,10 +336,12 @@ export function Hero() {
         <div className="pointer-events-none absolute inset-x-0 top-0 z-20 mx-auto flex h-full max-w-7xl px-5 md:px-8">
           <div
             data-meta
-            className="pointer-events-auto absolute inset-x-5 top-[calc(4.5rem+env(safe-area-inset-top))] text-center md:inset-x-auto md:top-[38%] md:right-8 md:max-w-[15rem] md:text-right"
+            className="pointer-events-auto absolute inset-x-5 top-[calc(4.5rem+env(safe-area-inset-top))] text-center md:inset-x-auto md:top-[38%] md:right-8 md:max-w-[13rem] md:text-right lg:max-w-[15rem]"
           >
-            <p className="type-display text-xl text-rice-50 md:text-3xl">
-              کبابیِ گرگانی، از ۱۳۶۸
+            <p className="type-display text-xl text-rice-50 md:text-2xl md:leading-[1.35] lg:text-3xl">
+              <span className="md:whitespace-nowrap">تجربه‌ای فراموش‌نشدنی</span>{" "}
+              <br className="hidden md:block" />
+              <span className="md:text-saffron-400">از گرگان</span>
             </p>
             <p className="mt-2 hidden text-sm leading-7 text-rice-100/70 md:block">
               دو شعبه در گرگان. منقلِ زغالی، قرمه‌ی گوشتِ مخصوص و ارسال رایگان تا

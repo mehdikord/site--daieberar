@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Phone } from "lucide-react";
+import { Flame, Phone } from "lucide-react";
 import { contact } from "@/lib/data";
 import { InstagramIcon, TelegramIcon } from "@/components/site/brand-icons";
 
@@ -46,15 +46,32 @@ export function Catering() {
           </ul>
         </div>
 
-        <div className="relative min-h-[300px] md:min-h-full">
-          <Image
-            src="/images/chef-fire.jpg"
-            alt="آشپز دایی برار پشت منقل با شعله‌ی آتش"
-            fill
-            sizes="(min-width: 768px) 40vw, 100vw"
-            className="object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-saffron-500 via-transparent to-transparent md:bg-gradient-to-l md:from-saffron-500 md:via-saffron-500/0" />
+        {/* Daei's portrait as a pinned, tilted print on the saffron card. Shown whole, never cropped. */}
+        <div className="relative flex items-center justify-center px-10 pb-16 md:px-10 md:py-14 lg:px-14">
+          <div aria-hidden className="absolute -bottom-24 -left-24 size-80 rounded-full border-[28px] border-jangal-900/[0.07] md:-bottom-32" />
+
+          <figure className="group relative w-full max-w-[19rem] md:max-w-[22rem]">
+            <div
+              aria-hidden
+              className="absolute inset-0 rotate-[5deg] rounded-[1.75rem] bg-jangal-900 transition-transform duration-500 ease-out group-hover:rotate-[7deg]"
+            />
+            <div className="relative -rotate-[3deg] rounded-[1.75rem] bg-rice-50 p-2.5 shadow-[0_32px_60px_-24px_rgb(8_32_26/0.6)] transition-transform duration-500 ease-out group-hover:-rotate-1">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[1.25rem]">
+                <Image
+                  src="/main/daie2.jpg"
+                  alt="دایی برار در جنگل پاییزی"
+                  fill
+                  sizes="(min-width: 768px) 22rem, 80vw"
+                  quality={80}
+                  className="object-cover"
+                />
+              </div>
+            </div>
+            <figcaption className="absolute -bottom-5 start-1/2 flex translate-x-1/2 rotate-[-4deg] items-center gap-2 rounded-full bg-jangal-900 px-5 py-2.5 text-sm font-bold whitespace-nowrap text-saffron-400 shadow-lg">
+              <Flame className="size-4" aria-hidden />
+              دیگِ مجلس، با دستپختِ دایی
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
